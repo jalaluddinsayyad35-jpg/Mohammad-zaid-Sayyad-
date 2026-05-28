@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account configurations and active subscription tiers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique Google UID of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Google verified account email."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["spark", "neural_pro", "coil_enterprise"]
+        },
+        "bandwidthUsedBytes": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "email", "subscriptionTier"]
+    },
+    "MemoryCore": {
+      "title": "MemoryCore",
+      "description": "Long-term remembered insights that Chimney refers to during voice sessions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "fact": {
+          "type": "string",
+          "description": "A fact Chimney extracted about the user."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "identity", "mood", "general"]
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Extraction confidence level from 0 to 1."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "fact", "category"]
+    },
+    "SessionAnalytics": {
+      "title": "SessionAnalytics",
+      "description": "Historical session bandwidth and emotional telemetry of transmissions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["voice", "text"]
+        },
+        "averageLatencyMs": {
+          "type": "integer"
+        },
+        "sassMeter": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "durationSeconds", "mode", "averageLatencyMs"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual user configurations."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": "MemoryCore",
+      "description": "Long-term client memories associated with the profile."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": "SessionAnalytics",
+      "description": "Saved stream transmission logs."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0a050d" />
+      <stop offset="60%" stop-color="#030205" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+
+    <!-- Glowing Core Gradient (Fuchsia to Indigo) -->
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <!-- Intense Central Glow -->
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Aura Aura Filter -->
+    <filter id="ambientAura" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+  </defs>
+
+  <!-- Base Icon Frame (Rounded Rect for Home Screen integration) -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" stroke="#1f152d" stroke-width="4" />
+
+  <!-- Ambient Backdrop Glow -->
+  <circle cx="256" cy="256" r="100" fill="#ec4899" opacity="0.15" filter="url(#ambientAura)" />
+  <circle cx="256" cy="210" r="60" fill="#6366f1" opacity="0.12" filter="url(#ambientAura)" />
+
+  <!-- Grid Accents inside the icon -->
+  <g stroke="#ffffff" stroke-width="1" opacity="0.04">
+    <line x1="128" y1="0" x2="128" y2="512" />
+    <line x1="256" y1="0" x2="256" y2="512" />
+    <line x1="384" y1="0" x2="384" y2="512" />
+    <line x1="0" y1="128" x2="512" y2="128" />
+    <line x1="0" y1="256" x2="512" y2="256" />
+    <line x1="0" y1="384" x2="512" y2="384" />
+  </g>
+
+  <!-- Cybernetic Orbital Rings -->
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="10 25" opacity="0.2" />
+  <circle cx="256" cy="256" r="130" fill="none" stroke="#ec4899" stroke-width="1" stroke-dasharray="40 10 5 10" opacity="0.35" />
+
+  <!-- Node Dots -->
+  <circle cx="256" cy="96" r="4" fill="#6366f1" opacity="0.8" />
+  <circle cx="361" cy="361" r="3" fill="#ec4899" opacity="0.8" />
+  <circle cx="151" cy="361" r="3" fill="#f43f5e" opacity="0.8" />
+
+  <!-- The "Chimney Core" Visual representation -->
+  <!-- Intersecting neural paths forming a stylized futuristic chimney/vault portal -->
+  <g filter="url(#neonGlow)">
+    <!-- Main glowing pillar -->
+    <path d="M216 160 L296 160 L320 330 Q325 360 290 360 L222 360 Q187 360 192 330 Z" fill="none" stroke="url(#coreGrad)" stroke-width="12" stroke-linejoin="round" />
+    
+    <!-- Outer energy stream loops -->
+    <path d="M256 120 C180 180, 180 300, 256 360" fill="none" stroke="#ec4899" stroke-width="3" opacity="0.6" />
+    <path d="M256 120 C332 180, 332 300, 256 360" fill="none" stroke="#6366f1" stroke-width="3" opacity="0.6" />
+
+    <!-- Core glowing orb in center -->
+    <circle cx="256" cy="240" r="32" fill="url(#coreGrad)" />
+    <!-- Core white highlight -->
+    <circle cx="250" cy="234" r="8" fill="#ffffff" opacity="0.9" />
+  </g>
+
+  <!-- Data Stream Accents -->
+  <line x1="256" y1="160" x2="256" y2="320" stroke="#ffffff" stroke-width="2" opacity="0.4" stroke-dasharray="4 8" />
+  
+  <!-- Sassy Signal Lines -->
+  <path d="M 220 310 L 292 310" stroke="#000" stroke-width="3" opacity="0.4" stroke-linecap="round"/>
+</svg>
